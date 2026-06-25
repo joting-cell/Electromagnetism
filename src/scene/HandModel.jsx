@@ -18,14 +18,14 @@ export default function HandModel() {
     <group rotation={[0, 0, flipZ]}>
       <FistHand />
 
-      <Html position={[-0.34, 1.35, 0.2]} center distanceFactor={8}>
+      <Html position={[-0.34, 1.35, -0.2]} center distanceFactor={8}>
         <div style={{ color: '#2e7d32', fontWeight: 700, fontSize: 13, whiteSpace: 'nowrap' }}>
           拇指 = I
         </div>
       </Html>
 
-      {/* 指尖方向提示箭头(= 磁场环绕方向) */}
-      <MeshArrow dir={tipDir} origin={[0.42, 0, 0.3]} length={0.4} radius={0.02} color="#1f6feb" />
+      {/* 指尖方向提示箭头(= 磁场环绕方向,镜像后指尖在 +X/-Z 侧) */}
+      <MeshArrow dir={tipDir} origin={[0.42, 0, -0.3]} length={0.4} radius={0.02} color="#1f6feb" />
 
       <Html position={[-0.62, -0.7, 0]} center distanceFactor={9}>
         <div
