@@ -38,6 +38,7 @@ export default function App() {
       <main className="layout">
         <section className="stage">
           <SceneCanvas />
+          <img className="watermark" src={logoUrl} alt="飞悦工作室 Feyra Studio" />
           <div className="hint">鼠标拖动旋转视角 · 滚轮缩放</div>
         </section>
         <aside className="sidebar">{quizActive ? <QuizMode /> : <ControlPanel />}</aside>
