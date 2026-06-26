@@ -2,6 +2,7 @@ import SceneCanvas from './scene/SceneCanvas'
 import ControlPanel from './panels/ControlPanel'
 import QuizMode from './quiz/QuizMode'
 import { useStore } from './store'
+import logoUrl from './assets/feyra-logo.png'
 
 const RULES = [
   ['ampere', '安培定则(右手螺旋)'],
@@ -17,7 +18,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand">⚡ 电磁定则模拟器</div>
+        <div className="brand">
+          <span className="logo-chip"><img src={logoUrl} alt="飞悦工作室 Feyra Studio" /></span>
+          <span className="brand-title">⚡ 电磁定则模拟器</span>
+        </div>
         <nav className="modes">
           {RULES.map(([key, label]) => (
             <button
@@ -38,6 +42,10 @@ export default function App() {
         </section>
         <aside className="sidebar">{quizActive ? <QuizMode /> : <ControlPanel />}</aside>
       </main>
+
+      <footer className="footer">
+        © 2026 飞悦工作室 · Feyra Studio
+      </footer>
     </div>
   )
 }
