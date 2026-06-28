@@ -31,7 +31,7 @@ export default function FlemingScene() {
     const thumb = thumbVec.clone() // 拇指 = 力/运动
     const index = bVec.clone() // 食指 = 磁场
     const m = new THREE.Matrix4().makeBasis(middle, thumb, index)
-    m.setPosition(-2.4, -0.3, 1.9)
+    m.setPosition(0, 0, 0) // 手固定在正中央,只随矩阵改变朝向(只转不移)
     return m
   }, [currentVec, thumbVec, bVec])
 
@@ -40,7 +40,7 @@ export default function FlemingScene() {
   }, [matrix])
 
   // 磁极板:N 在 -B 侧,S 在 +B 侧(B 由 N 指向 S)
-  const poleDist = 2.0
+  const poleDist = 2.8
   const nPos = bVec.clone().multiplyScalar(-poleDist).toArray()
   const sPos = bVec.clone().multiplyScalar(poleDist).toArray()
   const plateQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), bVec)
@@ -49,23 +49,17 @@ export default function FlemingScene() {
     <group>
       {/* 磁极板 */}
       <mesh position={nPos} quaternion={plateQuat}>
-        <boxGeometry args={[1.6, 0.18, 1.6]} />
+        <boxGeometry args={[1.3, 0.16, 1.3]} />
         <meshStandardMaterial color="#e23b3b" />
       </mesh>
       <mesh position={sPos} quaternion={plateQuat}>
-        <boxGeometry args={[1.6, 0.18, 1.6]} />
+        <boxGeometry args={[1.3, 0.16, 1.3]} />
         <meshStandardMaterial color="#2f6df6" />
       </mesh>
       <Html position={nPos} center distanceFactor={9}><div style={badge('#e23b3b')}>N</div></Html>
       <Html position={sPos} center distanceFactor={9}><div style={badge('#2f6df6')}>S</div></Html>
 
-      {/* 导体棒:沿电流方向 */}
-      <mesh quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), currentVec)}>
-        <cylinderGeometry args={[0.09, 0.09, 3.2, 20]} />
-        <meshStandardMaterial color="#cccccc" metalness={0.6} roughness={0.3} />
-      </mesh>
-
-      {/* 三个向量箭头 */}
+      {/* 三个向量箭头(从中心沿三指方向射出) */}
       <VecArrow vec={bVec} color={C.B} label="B 磁场" />
       {isLeft ? (
         <>
@@ -82,7 +76,7 @@ export default function FlemingScene() {
       {/* 张开手(左/右由 matrix 行列式自动镜像) */}
       {showHand && (
         <group ref={handRef} matrixAutoUpdate={false}>
-          <OpenHand scale={0.85} />
+          <OpenHand scale={1.05} />
         </group>
       )}
     </group>
@@ -91,10 +85,10 @@ export default function FlemingScene() {
 
 function VecArrow({ vec, color, label }) {
   const dir = vec.toArray()
-  const labelPos = vec.clone().multiplyScalar(1.75).toArray()
+  const labelPos = vec.clone().multiplyScalar(2.15).toArray()
   return (
     <>
-      <MeshArrow dir={dir} origin={[0, 0, 0]} length={1.5} radius={0.05} color={color} />
+      <MeshArrow dir={dir} origin={[0, 0, 0]} length={1.9} radius={0.05} color={color} />
       <Html position={labelPos} center distanceFactor={9}>
         <div style={badge(color)}>{label}</div>
       </Html>
